@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mergesure</title><style>
+:root{--o:#b4460f;--t:#0b6a78;--ink:#22262b;--dim:#5d666f;--line:#d9dcd6;--bg:#f3f4ef;--ob:#fbe3d3;--tb:#d3ecee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:36px 20px 60px}h1{font-size:44px;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1 b{color:var(--o)}h1 i{color:var(--t);font-style:normal}.lead{font-size:19px;max-width:660px;margin:12px 0 26px}
+h2{font-size:23px;margin:46px 0 6px}p{margin:6px 0 14px;max-width:720px}.dim{color:var(--dim);font-size:14px}
+.tally{display:flex;gap:4px;margin:0 0 8px}.tally a{flex:1;height:34px;border-radius:4px;display:grid;place-items:center;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:#fff;border:2px dashed #9aa29c}
+.tally a.s{background:var(--ink);color:#fff;border:2px solid var(--ink)}
+.clash{margin:26px 0 0;scroll-margin-top:12px}.lanes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lane{border-top:5px solid var(--o);background:#fff;min-width:0}.lane.t{border-color:var(--t)}
+.lab{font-size:13px;font-weight:600;padding:6px 12px 0;color:var(--o)}.t .lab{color:var(--t)}
+pre{margin:0;padding:6px 12px 12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre;tab-size:4}
+mark{background:var(--ob);color:inherit;border-radius:2px}.t mark,mark.t{background:var(--tb)}
+.road{display:block;width:100%;height:34px}.out{width:min(100%,680px);margin:auto;background:#fff;border:2px solid var(--ink)}
+.out.no{border:2px dashed #8b938d;background:transparent}.say{display:flex;gap:12px;align-items:baseline;padding:9px 12px;flex-wrap:wrap}
+.say b{font-size:17px}.say span{color:var(--dim);font-size:14px}.why{padding:0 12px 9px;font-size:15px}.out pre{border-top:1px solid var(--line)}
+.chart{background:#fff;padding:14px 12px 6px;border:1px solid var(--line);max-width:760px}.chart svg{width:100%;height:auto;display:block;font:13px system-ui,sans-serif}
+table{border-collapse:collapse;background:#fff;font-size:15px;margin:10px 0}td,th{padding:7px 14px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+@media(max-width:640px){h1{font-size:36px}.lanes{grid-template-columns:1fr;gap:8px}.road{height:22px}td,th{padding:7px 8px}.tally a{font-size:12px}}
+</style></head><body><main>
+<h1><b>merge</b><i>sure</i></h1>
+<p class="lead">When two people change the same lines, git stops and asks you. mergesure settles the clashes it is fairly sure about and leaves the rest to you. About five in six it settled matched what the developer did.</p>
+<div class="tally"><a class="" href="#c1">1</a><a class="" href="#c2">2</a><a class="s" href="#c3">3</a><a class="" href="#c4">4</a><a class="" href="#c5">5</a><a class="s" href="#c6">6</a><a class="" href="#c7">7</a></div><p class="dim">A made-up Java file with 7 clashes. Dark: settled (2). Dashed: left for you (5). The real code it was measured on is not shown.</p>
+<section class="clash" id="c1"><h3>Clash 1, line 3</h3><div class="lanes"><div class="lane"><div class="lab">Ours</div><pre>import shop.tea.log.<mark class="o">AuditLog</mark>;
+import shop.tea.model.Order;
+</pre></div><div class="lane t"><div class="lab">Theirs</div><pre>import shop.tea.log.Log;
+import shop.tea.model.Order;
+<mark class="t">import shop.tea.model.Voucher;
+</mark></pre></div></div><svg class="road" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="5"><path d="M250 0C250 14 400 12 440 16" stroke="#b4460f" vector-effect="non-scaling-stroke"/><path d="M750 0C750 14 600 12 560 16" stroke="#0b6a78" vector-effect="non-scaling-stroke"/></svg><div class="out no"><div class="say"><b>You decide</b><span>best guess: join both changes, 74%</span></div><div class="why">The two sides changed different words, so both changes fit together.</div></div></section><section class="clash" id="c2"><h3>Clash 2, line 17</h3><div class="lanes"><div class="lane"><div class="lab">Ours</div><pre>    private static final int MAX_CUPS = 12;<mark class="o">
+    private static final int MAX_POTS = 3;</mark>
+</pre></div><div class="lane t"><div class="lab">Theirs</div><pre>    private static final int MAX_CUPS = 12;<mark class="t">
+    private static final int MAX_POTS = 3;
+    private static final int MAX_TRAYS = 2;</mark>
+</pre></div></div><svg class="road" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="5"><path d="M250 0C250 14 400 12 440 16" stroke="#b4460f" vector-effect="non-scaling-stroke"/><path d="M750 0C750 14 600 12 560 16" stroke="#0b6a78" vector-effect="non-scaling-stroke"/></svg><div class="out no"><div class="say"><b>You decide</b><span>best guess: keep theirs, 60%</span></div><div class="why">It has every line that ours has, and more.</div></div></section><section class="clash" id="c3"><h3>Clash 3, line 31</h3><div class="lanes"><div class="lane"><div class="lab">Ours</div><pre>        if (order.isEmpty()) {
+            return Receipt.none();
+        }
+</pre></div><div class="lane t"><div class="lab">Theirs</div><pre>        if (order.isEmpty()) {
+          return Receipt.none();
+        }
+
+</pre></div></div><svg class="road" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="5"><path d="M250 0C250 22 490 8 490 34" stroke="#b4460f" vector-effect="non-scaling-stroke"/><path d="M750 0V12" stroke="#0b6a78" vector-effect="non-scaling-stroke"/></svg><div class="out"><div class="say"><b>Settled: keep ours</b><span>94% sure</span></div><div class="why">Both sides are the same code. Only the spacing differs.</div><pre>        if (order.isEmpty()) {
+            return Receipt.none();
+        }
+</pre></div></section><section class="clash" id="c4"><h3>Clash 4, line 45</h3><div class="lanes"><div class="lane"><div class="lab">Ours</div><pre>        kettle.boil(order.cups()<mark class="o">, Heat.GENTLE</mark>);
+        steep(order.leaves());
+</pre></div><div class="lane t"><div class="lab">Theirs</div><pre>        kettle.boil(order.cups());
+        steep(order.leaves()<mark class="t">, Duration.ofMinutes(3)</mark>);
+</pre></div></div><svg class="road" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="5"><path d="M250 0C250 14 400 12 440 16" stroke="#b4460f" vector-effect="non-scaling-stroke"/><path d="M750 0C750 14 600 12 560 16" stroke="#0b6a78" vector-effect="non-scaling-stroke"/></svg><div class="out no"><div class="say"><b>You decide</b><span>best guess: join both changes, 66%</span></div><div class="why">The two sides changed different words, so both changes fit together.</div></div></section><section class="clash" id="c5"><h3>Clash 5, line 58</h3><div class="lanes"><div class="lane"><div class="lab">Ours</div><pre>    public double total(Order order) {
+        return order.sum()<mark class="o"> * (1 - loyalty.rate(order.guest()))</mark>;
+    }
+</pre></div><div class="lane t"><div class="lab">Theirs</div><pre>    public <mark class="t">Money</mark> total(Order order) {
+        return <mark class="t">Money.of(</mark>order.sum()<mark class="t">).minus(vouchers.worth(order))</mark>;
+    }
+</pre></div></div><svg class="road" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="5"><path d="M250 0C250 14 400 12 440 16" stroke="#b4460f" vector-effect="non-scaling-stroke"/><path d="M750 0C750 14 600 12 560 16" stroke="#0b6a78" vector-effect="non-scaling-stroke"/></svg><div class="out no"><div class="say"><b>You decide</b><span>best guess: keep theirs, 41%</span></div><div class="why">No simple reason. This is only the least unlikely choice.</div></div></section><section class="clash" id="c6"><h3>Clash 6, line 73</h3><div class="lanes"><div class="lane"><div class="lab">Ours</div><pre>        return &quot;Hello &quot; + guest.name();
+</pre></div><div class="lane t"><div class="lab">Theirs</div><pre>        return &quot;<mark class="t">Welcome</mark> &quot;+guest.name();
+</pre></div></div><svg class="road" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="5"><path d="M250 0V12" stroke="#b4460f" vector-effect="non-scaling-stroke"/><path d="M750 0C750 22 510 8 510 34" stroke="#0b6a78" vector-effect="non-scaling-stroke"/></svg><div class="out"><div class="say"><b>Settled: keep theirs</b><span>84% sure</span></div><div class="why">Ours changed nothing here but the spacing.</div><pre>        return &quot;Welcome &quot;+guest.name();
+</pre></div></section><section class="clash" id="c7"><h3>Clash 7, line 82</h3><div class="lanes"><div class="lane"><div class="lab">Ours</div><pre><mark class="o">    public void cancel(Order order) {
+        orders.remove(order);
+    }
+</mark></pre></div><div class="lane t"><div class="lab">Theirs</div><pre><mark class="t">    public int waiting() {
+        return orders.size();
+    }
+</mark></pre></div></div><svg class="road" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="5"><path d="M250 0C250 14 400 12 440 16" stroke="#b4460f" vector-effect="non-scaling-stroke"/><path d="M750 0C750 14 600 12 560 16" stroke="#0b6a78" vector-effect="non-scaling-stroke"/></svg><div class="out no"><div class="say"><b>You decide</b><span>best guess: keep both, ours first, 19%</span></div><div class="why">Both sides added new lines at the same spot.</div></div></section>
+<h2>How often does it do what the developer did?</h2>
+<p>Measured on 2,341 real conflicts from 141 Java projects it had never seen. It settled 18.7% of them, and 82.8% of those matched what the developer committed. So about one settled clash in six did not match. Look before you commit.</p>
+<div class="chart"><svg viewBox="0 0 690 284" role="img" aria-label="Share right against share of conflicts answered"><path d="M52 236H662" stroke="#e4e6e1"/><text x="44" y="240" text-anchor="end" fill="#5d666f">40%</text><path d="M52 164H662" stroke="#e4e6e1"/><text x="44" y="168" text-anchor="end" fill="#5d666f">60%</text><path d="M52 92H662" stroke="#e4e6e1"/><text x="44" y="96" text-anchor="end" fill="#5d666f">80%</text><path d="M52 20H662" stroke="#e4e6e1"/><text x="44" y="24" text-anchor="end" fill="#5d666f">100%</text><text x="82" y="256" text-anchor="middle" fill="#5d666f">5%</text><text x="174" y="256" text-anchor="middle" fill="#5d666f">20%</text><text x="296" y="256" text-anchor="middle" fill="#5d666f">40%</text><text x="510" y="256" text-anchor="middle" fill="#5d666f">75%</text><text x="662" y="256" text-anchor="middle" fill="#5d666f">100%</text><path d="M166 20V238" stroke="#22262b" stroke-dasharray="4 4"/><text x="173" y="230" fill="#22262b">settles up to here</text><polyline points="82,61 113,78 144,84 174,107 235,134 296,148 357,168 510,191 662,201" fill="none" stroke="#8b938d" stroke-width="3"/><polyline points="82,48 113,68 144,80 174,83 235,94 296,99 357,108 510,136 662,169" fill="none" stroke="#22262b" stroke-width="4"/><text x="357" y="96" fill="#22262b" font-weight="600">mergesure</text><text x="357" y="192" fill="#5d666f">simple rules</text><text x="357" y="278" text-anchor="middle" fill="#5d666f">share of conflicts answered, surest first</text></svg></div>
+<p>Two simple rules answer 15.5% of the conflicts and match 82.0%, so for the easiest clashes they are about as good. mergesure pulls ahead after that. At 40% answered it matches 78.0%, against 64.5% for the best chain of simple rules I could write.</p>
+<h2>Does its percentage mean anything?</h2>
+<p>This is what it said on those projects, and how often it matched.</p>
+<table><tr><th>It said</th><th>It matched</th><th>Clashes</th></tr><tr><td>0 to 20%</td><td>8.7%</td><td>103</td></tr><tr><td>20 to 40%</td><td>36.3%</td><td>433</td></tr><tr><td>40 to 50%</td><td>46.4%</td><td>321</td></tr><tr><td>50 to 60%</td><td>55.1%</td><td>267</td></tr><tr><td>60 to 70%</td><td>67.9%</td><td>464</td></tr><tr><td>70 to 80%</td><td>76.0%</td><td>409</td></tr><tr><td>80 to 90%</td><td>80.2%</td><td>288</td></tr><tr><td>90 to 100%</td><td>100.0%</td><td>56</td></tr></table>
+<p class="dim">A developer's choice is not proof of a correct merge. "Matched" ignores spacing, and the order of lines in a block of imports. No language model is used.</p>
+</main></body></html>
